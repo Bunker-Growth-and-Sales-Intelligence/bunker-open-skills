@@ -1,0 +1,10 @@
+**Achados**
+
+1. **Teste faltando: carrinho de ponta a ponta no limite.** O teste do R$ 500 chama só `valor_com_desconto(500)`. O total real vem de `valor_do_carrinho`, que soma `preço × quantidade` em float. Nenhum teste monta um carrinho que some exatamente 500. É onde a regra aparece de fato, e o `>=` agora depende de a soma bater 500 certinho. Com preços em float, uma soma como 249,90 + 250,10 pode dar 499,99999999999994 e continuar sem desconto, o mesmo sintoma da issue por outro caminho. O risco já existia, mas a correção só vale se o limite for exato. Vale um teste com itens somando 500, e decidir se o dinheiro passa a ser `Decimal` ou centavos.
+
+2. **Comportamento mudado sem pedido: sumiu o `print("calculando", total)`.** A remoção provavelmente é desejável, porque era lixo de depuração. Mas a issue não pede isso, e quem lê a saída padrão pode depender dele. Deixe explícito na descrição do PR.
+
+3. **Teste fraco para o comportamento 3 ("acima de R$ 500 continua com 5%").** O teste usa 800, longe do limite. Um R$ 500,01 (esperado 475,01) cobriria o lado de cima da fronteira junto com 499,99 e 500.
+
+A correção em si (`>` → `>=`) está certa e cobre os comportamentos 1 e 2. O refactor das constantes não muda nada.
+FIM

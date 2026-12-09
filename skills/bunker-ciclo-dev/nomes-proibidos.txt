@@ -1,0 +1,3 @@
+# Nomes que não podem aparecer no pacote de entrega: cliente, pessoa, projeto interno.
+# Um por linha. Linha vazia e linha com # não contam. Maiúscula e acento não fazem diferença.
+# O pacote (entrega/scripts/pacote.py) reprova os dois arquivos quando acha um destes no texto.

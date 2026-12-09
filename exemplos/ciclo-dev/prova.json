@@ -1,0 +1,41 @@
+{
+  "alvo": "Carrinho de exatamente R$ 500 não ganha o desconto de 5%",
+  "tipo": "defeito",
+  "repo": "exemplos/ciclo-dev/projeto",
+  "branch": "feat/bunker-ciclo-dev",
+  "ambiente": "local",
+  "pilha": "python",
+  "dispensas": [],
+  "portoes": {
+    "linha_de_base": {"comando": "python3 -m unittest discover -v", "total": 3, "falhas": [], "quando": "2026-12-09T16:35:43"},
+    "vermelho": [
+      {"teste": "test_desconto.DescontoTest.test_exatamente_no_minimo_ganha_o_desconto",
+       "comando": "python3 -m unittest test_desconto.DescontoTest.test_exatamente_no_minimo_ganha_o_desconto",
+       "saida": "AssertionError: 500 != 475.0 : o carrinho de exatamente R$ 500 já ganha 5% (a regra diz a partir de)",
+       "motivo_certo": true},
+      {"teste": "test_desconto.DescontoTest.test_carrinho_que_soma_exatamente_o_minimo_ganha_o_desconto",
+       "comando": "python3 -m unittest test_desconto",
+       "saida": "AssertionError: 499.99999999999994 != 475.0 : o carrinho que soma R$ 500,00 ganha 5%, mesmo com a soma em ponto flutuante",
+       "motivo_certo": true}
+    ],
+    "verde": [
+      {"teste": "test_desconto.DescontoTest.test_exatamente_no_minimo_ganha_o_desconto", "comando": "python3 -m unittest test_desconto.DescontoTest.test_exatamente_no_minimo_ganha_o_desconto", "saida": "Ran 1 test in 0.000s OK"},
+      {"teste": "test_desconto.DescontoTest.test_carrinho_que_soma_exatamente_o_minimo_ganha_o_desconto", "comando": "python3 -m unittest discover", "saida": "Ran 6 tests in 0.000s OK"}
+    ],
+    "ataque": {
+      "desfeito_fica_vermelho": true,
+      "mutantes": {"mortos": 8, "vivos": 0, "vivos_explicados": []}
+    },
+    "limpeza": {"lint_antes": 3, "lint_depois": 0,
+                "itens": ["print de depuração em valor_com_desconto (catálogo: print de depuração)",
+                          "500 virou MINIMO_PARA_DESCONTO (catálogo: número mágico)",
+                          "0.05 virou DESCONTO (catálogo: número mágico)"]},
+    "suite_inteira": {"comando": "python3 -m unittest discover -v", "total": 7, "falhas": [], "quando": "2026-12-09T16:37:34"},
+    "revisao": {"quem": "claude -p --model sonnet, com a issue e o diff, sem a minha conclusão (revisao.txt)",
+                "achados": 3, "abertos": []},
+    "documentacao": {"issue": "issue.md",
+                     "commits": ["fix(exemplo): carrinho de exatamente R$ 500 ganha o desconto de 5%"],
+                     "pacote_entrega": ["RTE-EXEMPLO-2026-001 Desconto do carrinho.pdf",
+                                        "RTE-EXEMPLO-2026-001 Desconto do carrinho (telas).pdf"]}
+  }
+}

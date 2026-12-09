@@ -1,0 +1,19 @@
+--- projeto/desconto.py (antes)
++++ projeto/desconto.py (depois da limpeza)
+@@ -1,10 +1,13 @@
+ """Desconto progressivo do carrinho da Loja Exemplo."""
+ 
++MINIMO_PARA_DESCONTO = 500
++DESCONTO = 0.05
+ 
++
+ def valor_com_desconto(total):
+-    print("calculando", total)
+-    if total > 500:
+-        return round(total * (1 - 0.05), 2)
++    """A partir de R$ 500 o carrinho ganha 5%."""
++    if total >= MINIMO_PARA_DESCONTO:
++        return round(total * (1 - DESCONTO), 2)
+     return total
+ 
+ 

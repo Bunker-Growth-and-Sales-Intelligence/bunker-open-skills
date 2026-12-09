@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "titulo": "Desconto do carrinho",
+    "fonte": "Loja Exemplo · tela do ambiente de demonstração",
+    "classificacao": "Material de exemplo"
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "titulo": "Desconto do carrinho",
+      "sub": "As telas do carrinho como o cliente da loja vê, com a regra de 5% a partir de 500,00.",
+      "pe": "Loja Exemplo"
+    },
+    {
+      "tipo": "divisor",
+      "titulo": "O carrinho de 500,00",
+      "sub": "Um item de 350,00 e dois de 75,00, o caso CT-DES-01 do caderno."
+    },
+    {
+      "tipo": "foco",
+      "titulo": "O carrinho de 500,00 abre com o desconto aplicado",
+      "imagem": "../telas/depois.png",
+      "recorte": [40, 40, 1432, 550],
+      "dpr": 1
+    },
+    {
+      "tipo": "foco",
+      "titulo": "O total de 500,00 sai por 475,00",
+      "imagem": "../telas/depois.png",
+      "recorte": [850, 305, 590, 160],
+      "dpr": 1
+    },
+    {
+      "tipo": "foco",
+      "titulo": "O mesmo resumo, antes e depois da entrega",
+      "lados": [
+        {"imagem": "../telas/antes.png", "recorte": [850, 305, 590, 160], "rotulo": "Antes"},
+        {"imagem": "../telas/depois.png", "recorte": [850, 305, 590, 160], "rotulo": "Depois"}
+      ],
+      "dpr": 1
+    },
+    {
+      "tipo": "fecho",
+      "titulo": "Obrigado.",
+      "pe": "Loja Exemplo"
+    }
+  ]
+}

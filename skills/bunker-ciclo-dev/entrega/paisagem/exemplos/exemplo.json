@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "titulo": "Deck de entrega de exemplo",
+    "fonte": "Cliente Exemplo · tela sintética, sem dado de cliente",
+    "classificacao": "Material de exemplo"
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "DECK DE ENTREGA · EXEMPLO",
+      "titulo": "Cadastro de produto",
+      "sub": "Deck de entrega com as telas do que foi entregue, como o usuário vê. Exemplo fictício, com tela sintética.",
+      "pe": "Cliente Exemplo · 13/10/2026"
+    },
+    {
+      "tipo": "tela",
+      "rotulo": "Na tela · Passo 1",
+      "passo": "01",
+      "titulo": "A conferência marca a linha fora do padrão.",
+      "imagem": "tela-exemplo.png",
+      "notas": [
+        "**Selo verde**: o valor confere com o cadastro.",
+        "**Linha em vermelho**: o valor ficou abaixo da regra e pede revisão.",
+        "**Botão** grava o cadastro conferido."
+      ],
+      "marcadores": [
+        [
+          96,
+          24
+        ],
+        [
+          3,
+          45,
+          93,
+          11
+        ],
+        [
+          28,
+          89
+        ]
+      ],
+      "legenda": "Tela sintética, sem dado de cliente."
+    },
+    {
+      "tipo": "tela",
+      "layout": "largo",
+      "rotulo": "Na tela · Passo 2",
+      "titulo": "Cada linha mostra o quanto confere.",
+      "imagem": "tela-exemplo.png",
+      "recorte": [
+        60,
+        440,
+        1480,
+        290
+      ],
+      "notas": [
+        "**62%**: abaixo da regra, a linha fica em vermelho.",
+        "**95%**: dentro da regra, o selo fica verde."
+      ],
+      "marcadores": [
+        [
+          1,
+          3,
+          98,
+          40
+        ],
+        [
+          87.5,
+          81
+        ]
+      ]
+    },
+    {
+      "tipo": "tela",
+      "layout": "par",
+      "rotulo": "Antes e depois",
+      "titulo": "A mesma linha, antes e depois da entrega.",
+      "imagens": [
+        {
+          "imagem": "tela-exemplo.png",
+          "recorte": [
+            60,
+            440,
+            1180,
+            290
+          ],
+          "cinza": true,
+          "rotulo": "Antes",
+          "legenda": "Sem conferência, a linha não se destacava."
+        },
+        {
+          "imagem": "tela-exemplo.png",
+          "recorte": [
+            60,
+            440,
+            1180,
+            290
+          ],
+          "rotulo": "Depois",
+          "marcadores": [
+            [
+              1,
+              17,
+              98,
+              25
+            ]
+          ],
+          "legenda": "A linha abaixo da regra aparece em vermelho."
+        }
+      ]
+    },
+    {
+      "tipo": "de_para",
+      "rotulo": "De-para",
+      "titulo": "Os campos que mudaram de nome.",
+      "linhas": [
+        [
+          "`Valor_Antigo__c`",
+          "`Valor_Conferido__c`",
+          "Guarda o valor depois da conferência."
+        ],
+        [
+          "`Percentual__c`",
+          "`Percentual_Confere__c`",
+          "Mostra o selo verde ou vermelho."
+        ],
+        [
+          "Botão Salvar",
+          "Botão Gravar cadastro",
+          "Fica no rodapé do formulário."
+        ]
+      ]
+    },
+    {
+      "tipo": "fecho",
+      "titulo": "Obrigado.",
+      "pe": "Cliente Exemplo · 13/10/2026"
+    }
+  ]
+}
