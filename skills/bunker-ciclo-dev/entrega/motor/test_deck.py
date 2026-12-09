@@ -13,7 +13,22 @@ import unittest
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 
-CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+def _achar_chrome():
+    """BUNKER_CHROME, senão o Chrome do Mac, senão o primeiro Chrome ou Chromium do PATH."""
+    import shutil
+    if os.environ.get('BUNKER_CHROME'):
+        return os.environ['BUNKER_CHROME']
+    mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    if os.path.exists(mac):
+        return mac
+    for nome in ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'chrome'):
+        achado = shutil.which(nome)
+        if achado:
+            return achado
+    return mac
+
+
+CHROME = _achar_chrome()
 EXEMPLO = os.path.join(AQUI, 'exemplo-deck.json')
 
 
