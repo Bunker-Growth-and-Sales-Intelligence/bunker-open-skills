@@ -1,0 +1,8 @@
+[["if total >= MINIMO_PARA_DESCONTO:", "if total > MINIMO_PARA_DESCONTO:"],
+ ["if total >= MINIMO_PARA_DESCONTO:", "if total >= MINIMO_PARA_DESCONTO + 1:"],
+ ["if total >= MINIMO_PARA_DESCONTO:", "if total >= MINIMO_PARA_DESCONTO - 1:"],
+ ["return round(total * (1 - DESCONTO), 2)", "return total"],
+ ["(1 - DESCONTO)", "(1 + DESCONTO)"],
+ ["total = total + preco * quantidade", "total = total + preco"],
+ ["valor_com_desconto(round(total, 2))", "valor_com_desconto(total)"],
+ ["valor_com_desconto(round(total, 2))", "valor_com_desconto(round(total, 0))"]]

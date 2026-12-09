@@ -1,0 +1,13 @@
+digraph G {
+  rankdir=TB; ranksep=0.45; bgcolor="white"; nodesep=0.5;
+  node [shape=box, style="rounded", fontname="Helvetica", fontsize=13, color="#0a0a0a", penwidth=1.2, margin="0.2,0.12"];
+  edge [fontname="Helvetica", fontsize=11, color="#555555", fontcolor="#555555"];
+  cliente [label="Cliente na loja", style="rounded,dashed"];
+  carrinho [label="Tela do carrinho", style="rounded,dashed"];
+  soma [label="valor_do_carrinho\nsoma e arredonda a centavos", penwidth=2.4];
+  desc [label="valor_com_desconto\n5% a partir de R$ 500,00", penwidth=2.4];
+  cliente -> carrinho [label="fecha o pedido"];
+  carrinho -> soma [label="itens"];
+  soma -> desc [label="total"];
+  desc -> carrinho [label="valor a pagar", style=dashed];
+}

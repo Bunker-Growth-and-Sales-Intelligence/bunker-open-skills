@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "titulo": "Desconto do carrinho",
+    "cliente": "Loja Exemplo",
+    "sigla_cliente": "EXEMPLO",
+    "caso_ou_projeto": "Projeto de demonstração da skill bunker-ciclo-dev",
+    "autor": "Equipe de desenvolvimento",
+    "data": "2026-12-09",
+    "versao": "1",
+    "codigo": "RTE-EXEMPLO-2026-001",
+    "local": "São Paulo",
+    "repositorio": "bunker-open-skills/exemplos/ciclo-dev/projeto"
+  },
+  "resumo": [
+    "Este relatório registra a correção do desconto progressivo do carrinho da Loja Exemplo. A regra da loja dá 5% de desconto a partir de 500,00, e o carrinho de exatamente 500,00 saía sem desconto.",
+    "O documento descreve as peças alteradas, onde elas estão, como instalar, como desfazer a instalação, como operar e como validar. O caderno de testes está no Apêndice A."
+  ],
+  "palavras_chave": ["desconto progressivo", "carrinho", "relatório técnico"],
+  "siglas": {"CLI": "Interface de linha de comando"},
+  "glossario": {
+    "desconto progressivo": "Desconto que passa a valer quando o total do carrinho chega a um valor mínimo.",
+    "ponto flutuante": "Forma como o computador guarda números com casas decimais, que pode deixar uma diferença menor que um centavo numa soma."
+  },
+  "introducao": [
+    {"p": "A Loja Exemplo dá 5% de desconto a partir de 500,00. O cálculo mora em duas funções Python: uma soma os itens do carrinho e a outra aplica o desconto."},
+    {"construido": [
+      {"id": "F1", "item": "Desconto a partir do mínimo", "descricao": "O carrinho de exatamente 500,00 ganha os 5%, como diz a regra."},
+      {"id": "F2", "item": "Soma do carrinho em centavos", "descricao": "O total dos itens é arredondado a centavos antes de conferir o mínimo, para que a soma de valores com centavos não fique abaixo de 500,00 por menos de um centavo."}
+    ]}
+  ],
+  "desenvolvimento": [
+    {"id": "como-funciona", "titulo": "Como funciona", "tipo": "explicacao", "blocos": [
+      {"p": "A tela do carrinho manda os itens para `valor_do_carrinho`, que soma valor vezes quantidade e arredonda o total a centavos. O total segue para `valor_com_desconto`, que aplica 5% quando ele é maior ou igual a 500,00 e devolve o valor a pagar."},
+      {"p": "O valor mínimo e o percentual ficam nas constantes `MINIMO_PARA_DESCONTO` e `DESCONTO`, no topo de `desconto.py`. Mudar a regra é mudar essas duas linhas."},
+      {"figura": {"svg": "diagramas/contexto.svg", "legenda": "Contexto do cálculo do desconto."}}
+    ]},
+    {"id": "onde-esta", "titulo": "Onde está", "tipo": "referencia", "blocos": [
+      {"tabela": {"colunas": ["Item", "Valor"], "larguras": [30, 70], "linhas": [
+        ["Repositório", "`bunker-open-skills`"],
+        ["Pasta", "`exemplos/ciclo-dev/projeto`"],
+        ["Branch", "`feat/bunker-ciclo-dev`"]
+      ]}}
+    ]},
+    {"id": "inventario", "titulo": "Inventário", "tipo": "referencia", "blocos": [
+      {"inventario": {"repositorio": "bunker-open-skills", "itens": [
+        {"nome": "desconto.py", "tipo": "Módulo Python", "descricao": "Soma do carrinho e desconto progressivo.", "situacao": "alterado"},
+        {"nome": "test_desconto.py", "tipo": "Teste Python", "descricao": "Os casos da regra do desconto e da soma.", "situacao": "alterado"}
+      ]}}
+    ]},
+    {"id": "qualidade", "titulo": "Qualidade automatizada", "tipo": "referencia", "blocos": [
+      {"p": "A suíte roda com `python3 -m unittest discover` na pasta do projeto. Na execução de 09/12/2026, os 7 testes foram aprovados. Oito mutantes, cada um com um defeito de propósito na regra, foram todos pegos pelos testes."},
+      {"tabela": {"colunas": ["Medida", "Resultado"], "larguras": [60, 40], "linhas": [
+        ["Testes na suíte", "7"],
+        ["Testes aprovados", "7"],
+        ["Mutantes pegos pelos testes", "8 de 8"]
+      ]}}
+    ]},
+    {"id": "instalacao", "titulo": "Instalação", "tipo": "procedimento", "blocos": [
+      {"pre": ["Python 3.9 ou mais novo.", "Cópia do repositório na branch da entrega."], "passos": [
+        {"faca": "Copie `desconto.py` para a pasta do módulo de carrinho da loja.", "esperado": "O arquivo novo substitui o anterior."},
+        {"faca": "Rode a suíte de testes na pasta do projeto.", "cmd": "python3 -m unittest discover -v", "esperado": "Os 7 testes aparecem como ok."}
+      ]}
+    ]},
+    {"id": "rollback", "titulo": "Rollback", "tipo": "procedimento", "blocos": [
+      {"p": "Comece pelo nível 1, que não apaga nada."}
+    ], "subsecoes": [
+      {"id": "nivel-1", "titulo": "Nível 1: voltar o valor mínimo", "tipo": "procedimento", "blocos": [
+        {"pre": ["Acesso de escrita ao repositório."], "passos": [
+          {"faca": "Troque `>=` por `>` na comparação de `valor_com_desconto`.", "esperado": "O carrinho de exatamente 500,00 volta a pagar cheio."}
+        ]}
+      ]},
+      {"id": "nivel-2", "titulo": "Nível 2: voltar à versão anterior", "tipo": "procedimento", "blocos": [
+        {"pre": ["Acesso de escrita ao repositório."], "passos": [
+          {"faca": "Volte `desconto.py` para a versão anterior à entrega.", "cmd": "git checkout origin/main -- exemplos/ciclo-dev/projeto/desconto.py", "esperado": "O arquivo fica igual ao da versão anterior."}
+        ]}
+      ]},
+      {"id": "nivel-3", "titulo": "Nível 3: remover a entrega", "tipo": "procedimento", "blocos": [
+        {"pre": ["Nível 2 concluído."], "passos": [
+          {"faca": "Reverta o commit da entrega.", "cmd": "git revert <commit da entrega>", "esperado": "O histórico registra a reversão e o código volta ao anterior."}
+        ]}
+      ]}
+    ]},
+    {"id": "operacao", "titulo": "Operação", "tipo": "procedimento", "blocos": [
+      {"pre": ["Acesso aos pedidos da loja."], "passos": [
+        {"faca": "Confira um pedido de 500,00 ou mais no relatório de pedidos do dia.", "esperado": "O pedido mostra o desconto de 5%."},
+        {"faca": "Se um pedido acima do mínimo sair sem desconto, abra chamado com quem entregou, com o número do pedido.", "esperado": "O chamado fica registrado com o pedido."}
+      ]}
+    ]},
+    {"id": "validacao", "titulo": "Validação", "tipo": "referencia", "blocos": [
+      {"lista": [
+        "Papel necessário: quem testa o carrinho no ambiente de homologação.",
+        "Dados necessários: produtos com valor cadastrado.",
+        "Os casos estão no Apêndice A."
+      ]}
+    ]}
+  ],
+  "consideracoes_finais": [
+    {"decisoes": [
+      {"decisao": "O total é arredondado a centavos antes de conferir o mínimo.", "motivo": "A soma de 7 itens de 32,05 com um de 275,65 dá 500,00 na conta, mas 499,99999999999994 no computador.", "alternativa": "Guardar todos os valores em centavos inteiros, que pede mudar a tela e o banco junto."},
+      {"decisao": "O mínimo e o percentual viraram constantes nomeadas.", "motivo": "Mudar a regra passa a ser mudar uma linha com nome.", "alternativa": "Ler a regra de uma configuração, que esta loja não tem."}
+    ]}
+  ],
+  "referencias": ["Repositório `bunker-open-skills`, pasta `exemplos/ciclo-dev`."],
+  "caderno": [
+    {"id": "CT-DES-01", "objetivo": "Ganhar o desconto no valor mínimo.", "pre": "Carrinho vazio.", "dados": "Um item de 350,00 e dois de 75,00.", "passos": ["Ponha os itens no carrinho.", "Abra o resumo do carrinho."], "esperado": "O subtotal é 500,00, o desconto é 25,00 e o total é 475,00.", "cobre": ["F1"]},
+    {"id": "CT-DES-02", "objetivo": "Pagar cheio abaixo do mínimo.", "pre": "Carrinho vazio.", "dados": "Dois itens de 249,80.", "passos": ["Ponha os itens no carrinho.", "Abra o resumo do carrinho."], "esperado": "O total é 499,60, sem desconto.", "cobre": ["F1", "F2"]},
+    {"id": "CT-DES-03", "objetivo": "Ganhar o desconto quando a soma com centavos dá o mínimo.", "pre": "Carrinho vazio.", "dados": "Sete itens de 32,05 e um de 275,65.", "passos": ["Ponha os itens no carrinho.", "Abra o resumo do carrinho."], "esperado": "O subtotal é 500,00 e o total é 475,00.", "cobre": ["F2"]},
+    {"id": "CT-DES-04", "objetivo": "Ganhar o desconto um centavo acima do mínimo.", "pre": "Carrinho vazio.", "dados": "Um item de 500,01.", "passos": ["Ponha o item no carrinho.", "Abra o resumo do carrinho."], "esperado": "O total é 475,01.", "cobre": ["F1"]}
+  ]
+}
