@@ -59,7 +59,7 @@ inventário precisa bater com ele item a item.
 | qualidade | `{"cobertura": {"data": "AAAA-MM-DD", "total": 0, "aprovados": 0, "classes": [{"classe": "", "percentual": 0, "linhas": "x de y"}]}}` | uma execução só, com data |
 | passo a passo | `{"pre": ["..."], "passos": [{"faca": "", "cmd": "", "esperado": ""}]}` | só em procedimento; `pre` e `esperado` obrigatórios |
 | decisões de desenho | `{"decisoes": [{"decisao": "", "motivo": "", "alternativa": ""}]}` | nas considerações finais |
-| figura | `{"figura": {"svg": "diagramas/contexto.svg", "legenda": ""}}` | só SVG do motor de diagramas; a numeração é automática |
+| figura | `{"figura": {"svg": "diagramas/contexto.svg", "legenda": ""}}` | só SVG; a numeração é automática |
 
 ## Caso de teste (Apêndice A)
 
