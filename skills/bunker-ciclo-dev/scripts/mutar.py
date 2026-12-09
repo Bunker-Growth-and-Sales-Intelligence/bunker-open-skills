@@ -29,6 +29,11 @@ IGNORAR = shutil.ignore_patterns(".git", "node_modules", ".cpcache", ".sfdx", ".
                                  "__pycache__", ".venv", "DerivedData", ".build")
 
 
+# Sem .pyc: o Python reaproveita o bytecode pela data e pelo tamanho do .py, e o mutante
+# do mesmo tamanho, gravado no mesmo segundo, rodaria o código do original.
+_AMBIENTE = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+
+
 class OriginalVermelho(RuntimeError):
     """O codigo sem mutante ja falha: deixar verde antes de mutar."""
 
@@ -37,7 +42,7 @@ def _passa(pasta, teste, tempo):
     """True se o teste passou; False se falhou; None se estourou o tempo."""
     try:
         r = subprocess.run(teste, shell=True, cwd=pasta, capture_output=True,
-                           text=True, timeout=tempo)
+                           text=True, timeout=tempo, env=_AMBIENTE)
     except subprocess.TimeoutExpired:
         return None
     return r.returncode == 0

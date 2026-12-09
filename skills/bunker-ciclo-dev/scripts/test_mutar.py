@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -69,6 +70,16 @@ class MutarTest(unittest.TestCase):
         r = mutar.rodar(arq, [["x * 2", "x * 3"]],
                         f"PYTHONPATH=src {PY} -m unittest discover -s tests", raiz=raiz)
         self.assertEqual(r["mortos"], 1)
+
+    def test_bytecode_em_cache_nao_esconde_o_mutante(self):
+        """O Python guarda o .pyc pela data e pelo tamanho do .py. Mutante do mesmo tamanho,
+        gravado no mesmo segundo da rodada do original, reaproveitava o .pyc do original e
+        saía vivo sem ninguém ter testado ele."""
+        sem_trava = {k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"}
+        with mock.patch.dict(os.environ, sem_trava, clear=True):
+            r = self.rodar([["x * 2", "x * 3"]])
+        self.assertEqual((r["mortos"], r["vivos"]), (1, 0),
+                         "o mutante x * 3 muda o dobro de 3 e o teste tem que pegar")
 
     def test_mutante_que_trava_morre_por_tempo(self):
         r = self.rodar([["return x * 2", "while True: pass"]], tempo=3)
