@@ -58,6 +58,56 @@ skills/bunker-fix-bug/
   SKILL.md                          o rito completo, com as regras e os casos que criaram cada uma
 ```
 
+## bunker-ciclo-dev
+
+O ciclo de desenvolvimento por portões com prova, do problema descrito ao pacote de entrega para o cliente. Você conta o problema e a skill conduz:
+
+1. abre pela issue e pergunta só o que é de negócio;
+2. trabalha fora da produção e roda a suíte inteira antes de mexer;
+3. escreve o teste que falha hoje pelo motivo certo, e faz o mínimo para ele passar;
+4. ataca o próprio teste: desfaz a correção e vê o vermelho voltar, e solta mutantes numa cópia do projeto;
+5. limpa o código que a mudança toca, contando a sujeira antes e depois;
+6. roda tudo de novo, pede revisão a um revisor que não sabe a conclusão e documenta;
+7. gera o pacote de entrega: dois PDFs com o mesmo código RTE, o relatório técnico em A4 (instalação, rollback, operação e o caderno de testes inteiro) e as telas em 16:9.
+
+Um placar lê o diário de prova (`prova.json`) e só diz "pronto" quando todos os portões têm evidência. Serve para Python, JavaScript, Salesforce, Zoho, Clojure, Swift, site e configuração sem código. O pacote tem travas: prazo, preço, senha, texto com cara de IA e os nomes da sua lista de nomes proibidos barram os dois arquivos antes de gerar.
+
+**Exemplo pronto** em [`exemplos/ciclo-dev/`](exemplos/ciclo-dev/): um defeito de desconto num carrinho, rodado de verdade do primeiro teste vermelho ao pacote. A revisão independente achou um segundo defeito (uma soma com centavos que ficava em 499,99999999999994), que virou teste e correção. Os dois PDFs estão lá: [relatório técnico](exemplos/ciclo-dev/RTE-EXEMPLO-2026-001%20Desconto%20do%20carrinho.pdf) e [telas](exemplos/ciclo-dev/RTE-EXEMPLO-2026-001%20Desconto%20do%20carrinho%20(telas).pdf).
+
+Instalar só esta skill, no Claude Code e em outros agentes:
+
+```bash
+npx skills add Bunker-Growth-and-Sales-Intelligence/bunker-open-skills --skill bunker-ciclo-dev -g -y
+```
+
+Depois é só contar o problema: "o carrinho de 500 reais não está dando desconto, conserta pelo ciclo". O pacote de entrega precisa de Python 3.9+, Pillow e Chrome; `python3 entrega/retrato/scripts/preparar_maquina.py` diz o que falta.
+
+### Faça a sua cópia
+
+A skill sai com a marca da Bunker. Para usar com a sua:
+
+1. Copie a pasta `skills/bunker-ciclo-dev` para a sua pasta de skills e troque o nome da pasta e o `name:` no topo do `SKILL.md` (por exemplo, `meu-ciclo-dev`).
+2. Troque os arquivos de `marca/`: `logo-branco.png` e `logo-preto.png` (o mesmo logo em branco e em preto, fundo transparente), `capa.jpg` (a foto da capa), `b-outline.png` (marca d'água) e `asterisco.svg` (o sinal do cabeçalho). Mantenha os nomes dos arquivos.
+3. Edite `marca/marca.json`: `nome`, `entidade` (o nome que vai na capa e na folha de rosto), `casa` (a linha abaixo do logo), `site`, `local`, `cores` e `fonte`. Para outra fonte, troque também `marca/fonte.css` pelo `@font-face` dela.
+4. Preencha `nomes-proibidos.txt` com os clientes e pessoas que não podem aparecer no material.
+5. Peça ao Claude: "procure Bunker nesta skill e troque pelo meu nome onde fizer sentido". As menções que sobram estão em comentários e no texto de exemplo.
+6. Gere o exemplo de novo e confira as capas: `python3 entrega/scripts/pacote.py --retrato entrega/retrato/exemplo/relatorio-exemplo.json --paisagem entrega/exemplo/telas.json --saida /tmp/pacote`.
+
+```
+skills/bunker-ciclo-dev/
+  SKILL.md                          o ciclo e os portões, na ordem
+  references/                       diário de prova, catálogo de limpeza, testes por pilha, mutação na mão
+  scripts/placar.py                 lê o prova.json e diz o que falta
+  scripts/mutar.py                  mutação numa cópia, para qualquer pilha com teste local
+  entrega/GUIA.md                   o método do pacote de entrega
+  entrega/scripts/pacote.py         gera os dois PDFs juntos, com as travas antes
+  entrega/retrato/                  o relatório técnico em A4 (NBR 10719, caderno de testes)
+  entrega/paisagem/                 as telas em 16:9 (recorte, miniatura, antes e depois)
+  entrega/motor/                    o motor de slides e de gráficos do paisagem
+  marca/                            logos, capa, fonte e marca.json: troque aqui
+  nomes-proibidos.txt               nomes que não podem sair no material
+```
+
 ## Torre de controle: ignição, WSJF, confetes ou perguntas e grill me
 
 De Guilherme Reis, com a Bunker. Quatro skills que trabalham juntas, para quem toca muitos assuntos ao mesmo tempo e quer que ninguém fique sem resposta:
@@ -129,6 +179,7 @@ A versão mais recente de cada skill, pronta para instalar:
 - [bunker-wsjf.zip](https://github.com/Bunker-Growth-and-Sales-Intelligence/bunker-open-skills/releases/latest/download/bunker-wsjf.zip)
 - [bunker-confetes-ou-perguntas.zip](https://github.com/Bunker-Growth-and-Sales-Intelligence/bunker-open-skills/releases/latest/download/bunker-confetes-ou-perguntas.zip)
 - [bunker-grill-me.zip](https://github.com/Bunker-Growth-and-Sales-Intelligence/bunker-open-skills/releases/latest/download/bunker-grill-me.zip)
+- [bunker-ciclo-dev.zip](https://github.com/Bunker-Growth-and-Sales-Intelligence/bunker-open-skills/releases/latest/download/bunker-ciclo-dev.zip)
 
 Descompacte e siga o passo a passo da sua ferramenta abaixo. Os exemplos usam a `bunker-pricing`; para as outras, troque o nome da pasta.
 
