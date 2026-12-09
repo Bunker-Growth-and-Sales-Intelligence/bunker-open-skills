@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "titulo": "Painel de metas comerciais",
+    "cliente": "Cliente Exemplo",
+    "sigla_cliente": "EXEMPLO",
+    "caso_ou_projeto": "Projeto fictício de demonstração",
+    "autor": "Bunker, Growth and Sales Intelligence",
+    "data": "2026-10-13",
+    "versao": "1",
+    "codigo": "RTE-EXEMPLO-2026-001",
+    "repositorio": "exemplo/painel-metas"
+  },
+  "resumo": [
+    "Este relatório registra o painel de metas comerciais construído para o Cliente Exemplo. O painel mostra a cada vendedor a meta do mês e o resultado do dia, com a carga do ERP feita uma vez por dia.",
+    "O documento descreve as peças construídas, onde elas estão, como instalar, como desfazer a instalação, como operar e como validar. O caderno de testes está no Apêndice A."
+  ],
+  "palavras_chave": ["painel de metas", "carga diária", "relatório técnico"],
+  "siglas": {"ERP": "Sistema de gestão empresarial do cliente", "CLI": "Interface de linha de comando"},
+  "glossario": {"carga diária": "Importação dos resultados do ERP, feita uma vez por dia."},
+  "introducao": [
+    {"p": "O painel de metas dá ao vendedor, numa tela só, a meta do mês e o resultado acumulado até ontem."},
+    {"construido": [
+      {"id": "F1", "item": "Painel do vendedor", "descricao": "Tela com a meta do mês e o resultado acumulado."},
+      {"id": "F2", "item": "Carga diária", "descricao": "Rotina que traz os resultados do ERP uma vez por dia."}
+    ]}
+  ],
+  "desenvolvimento": [
+    {"id": "como-funciona", "titulo": "Como funciona", "tipo": "explicacao", "blocos": [
+      {"p": "O vendedor abre o painel e vê os números do próprio usuário. A carga diária grava os resultados do ERP antes do início do expediente."},
+      {"figura": {"svg": "diagramas/contexto.svg", "legenda": "Contexto do painel de metas."}}
+    ]},
+    {"id": "onde-esta", "titulo": "Onde está", "tipo": "referencia", "blocos": [
+      {"tabela": {"colunas": ["Item", "Valor"], "larguras": [30, 70], "linhas": [["Repositório", "`exemplo/painel-metas`"], ["Branch", "`main`"]]}}
+    ]},
+    {"id": "inventario", "titulo": "Inventário", "tipo": "referencia", "blocos": [
+      {"inventario": {"repositorio": "exemplo/painel-metas", "itens": [
+        {"nome": "PainelMetas", "tipo": "LightningComponentBundle", "descricao": "Tela do painel.", "situacao": "novo"},
+        {"nome": "CargaDiaria", "tipo": "ApexClass", "descricao": "Rotina de carga do ERP.", "situacao": "novo"},
+        {"nome": "CargaDiariaTest", "tipo": "ApexClass", "descricao": "Teste da rotina de carga.", "situacao": "novo"}
+      ]}}
+    ]},
+    {"id": "qualidade", "titulo": "Qualidade automatizada", "tipo": "referencia", "blocos": [
+      {"cobertura": {"data": "2026-10-13", "total": 12, "aprovados": 12, "classes": [{"classe": "CargaDiaria", "percentual": 91, "linhas": "64 de 70"}]}}
+    ]},
+    {"id": "instalacao", "titulo": "Instalação", "tipo": "procedimento", "blocos": [
+      {"pre": ["Acesso de administrador à org de destino.", "Salesforce CLI instalado."], "passos": [
+        {"faca": "Implante o manifesto da entrega.", "cmd": "sf project deploy start -o <org> -x manifest/package.xml", "esperado": "O comando termina com sucesso e lista os três componentes."}
+      ]}
+    ]},
+    {"id": "rollback", "titulo": "Rollback", "tipo": "procedimento", "blocos": [
+      {"p": "Comece pelo nível 1, que não apaga nada."}
+    ], "subsecoes": [
+      {"id": "nivel-1", "titulo": "Nível 1: desligar sem desinstalar", "tipo": "procedimento", "blocos": [
+        {"pre": ["Acesso de administrador."], "passos": [{"faca": "Retire a aba Painel do aplicativo de vendas.", "esperado": "A aba some para todos os vendedores."}]}
+      ]},
+      {"id": "nivel-2", "titulo": "Nível 2: voltar à versão anterior", "tipo": "procedimento", "blocos": [
+        {"pre": ["Pasta de restauração gravada antes da instalação."], "passos": [{"faca": "Implante a pasta de restauração.", "cmd": "sf project deploy start -o <org> --metadata-dir restauracao", "esperado": "A versão anterior volta a responder."}]}
+      ]},
+      {"id": "nivel-3", "titulo": "Nível 3: remover a entrega", "tipo": "procedimento", "blocos": [
+        {"pre": ["Nível 1 concluído."], "passos": [{"faca": "Implante o manifesto de remoção.", "cmd": "sf project deploy start -o <org> -x manifest/vazio.xml --post-destructive-changes manifest/remocao.xml", "esperado": "Os três componentes deixam de existir na org."}]}
+      ]}
+    ]},
+    {"id": "operacao", "titulo": "Operação", "tipo": "procedimento", "blocos": [
+      {"pre": ["Acesso de administrador."], "passos": [{"faca": "Confira a última execução da carga em Tarefas agendadas.", "esperado": "A execução de hoje aparece concluída antes das 8h."}]}
+    ]},
+    {"id": "validacao", "titulo": "Validação", "tipo": "referencia", "blocos": [
+      {"lista": ["Papel necessário: vendedor com acesso ao aplicativo de vendas.", "Dados necessários: uma meta cadastrada para o mês corrente.", "Os casos estão no Apêndice A."]}
+    ]}
+  ],
+  "consideracoes_finais": [
+    {"decisoes": [{"decisao": "A carga roda uma vez por dia.", "motivo": "O ERP fecha o movimento à noite.", "alternativa": "Carga a cada hora, recusada por ler movimento incompleto."}]},
+    {"p": "A adoção pelo time de vendas segue o treinamento combinado no projeto."}
+  ],
+  "referencias": ["Repositório `exemplo/painel-metas`, branch `main`."],
+  "caderno": [
+    {"id": "CT-PAI-01", "objetivo": "Ver a própria meta.", "pre": "Vendedor com meta cadastrada.", "dados": "Meta de 100 mil no mês.", "passos": ["Abra o aplicativo de vendas.", "Abra a aba Painel."], "esperado": "O painel mostra a meta de 100 mil.", "cobre": ["F1"]},
+    {"id": "CT-CAR-01", "objetivo": "Ver o resultado carregado.", "pre": "Carga de hoje concluída.", "passos": ["Abra a aba Painel."], "esperado": "O resultado acumulado bate com o relatório do ERP de ontem.", "cobre": ["F2"]}
+  ]
+}

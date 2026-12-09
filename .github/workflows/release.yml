@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Pillow para o pacote de entrega
+        run: python3 -m pip install --quiet Pillow
       - name: Testes
         run: for s in skills/*/scripts; do python3 -m unittest discover -s "$s" || exit 1; done
       - name: Compactar cada skill

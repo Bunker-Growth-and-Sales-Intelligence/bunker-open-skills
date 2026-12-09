@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "titulo": "Exemplo de deck",
+    "fonte": "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+    "classificacao": "Material de exemplo"
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "rotulo": "EXEMPLO · 06/10/2026",
+      "titulo": "Lorem ipsum dolor sit amet",
+      "sub": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+      "pe": "Deck de exemplo, sem conteúdo real"
+    },
+    {
+      "tipo": "divisor",
+      "titulo": "Lorem ipsum",
+      "sub": "Dolor sit amet consectetur adipiscing elit sed do eiusmod tempor."
+    },
+    {
+      "tipo": "definicao",
+      "rotulo": "A conta · O nome",
+      "termo": "LOREM",
+      "sub": "Dolor sit amet, consectetur adipiscing elit sed do.",
+      "cartoes": [
+        [
+          "Ipsum",
+          "Dolor sit amet, consectetur adipiscing elit."
+        ],
+        [
+          "Dolor",
+          "Sed do eiusmod tempor incididunt ut labore."
+        ],
+        [
+          "Amet",
+          "Ut enim ad minim veniam, quis nostrud."
+        ]
+      ]
+    },
+    {
+      "tipo": "formula",
+      "rotulo": "A conta · A fórmula",
+      "numerador": "A + B + C",
+      "denominador": "D",
+      "resultado": "X",
+      "legenda": [
+        [
+          "A",
+          "lorem ipsum"
+        ],
+        [
+          "B",
+          "dolor sit amet"
+        ],
+        [
+          "C",
+          "consectetur"
+        ],
+        [
+          "D",
+          "adipiscing elit"
+        ]
+      ]
+    },
+    {
+      "tipo": "citacao",
+      "rotulo": "Abertura",
+      "frase": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+      "autor": "Lorem Ipsum, 1956"
+    },
+    {
+      "tipo": "citacao",
+      "escuro": true,
+      "rotulo": "Abertura",
+      "frase": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+      "autor": "Lorem Ipsum"
+    },
+    {
+      "tipo": "passos",
+      "rotulo": "Passo a passo",
+      "titulo": "Lorem ipsum dolor sit amet.",
+      "passos": [
+        [
+          "Lorem ipsum 1",
+          "Dolor sit amet consectetur adipiscing elit sed do eiusmod."
+        ],
+        [
+          "Lorem ipsum 2",
+          "Dolor sit amet consectetur adipiscing elit sed do eiusmod."
+        ],
+        [
+          "Lorem ipsum 3",
+          "Dolor sit amet consectetur adipiscing elit sed do eiusmod."
+        ]
+      ]
+    },
+    {
+      "tipo": "prompt",
+      "rotulo": "Faça junto · Passo 2",
+      "titulo": "Lorem ipsum dolor.",
+      "prompt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit: sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "dica": "Ut enim ad minim veniam, quis nostrud exercitation ullamco."
+    },
+    {
+      "tipo": "comparacao",
+      "rotulo": "O princípio · A diferença",
+      "titulo": "Mesmo time, só mudou a ordem.",
+      "esquerda": {
+        "numero": "52",
+        "rotulo": "Lorem ipsum",
+        "texto": "Dolor sit amet consectetur adipiscing elit."
+      },
+      "direita": {
+        "numero": "97",
+        "rotulo": "Dolor sit",
+        "texto": "Sed do eiusmod tempor incididunt ut labore."
+      }
+    },
+    {
+      "tipo": "quadrantes",
+      "rotulo": "Valor × urgência",
+      "titulo": "O que sai agora?",
+      "eixo_x": "Valor",
+      "eixo_y": "Urgência",
+      "destaque": 0,
+      "quadrantes": [
+        {
+          "nome": "Fazer agora",
+          "leitura": "Valor alto e urgente",
+          "itens": [
+            "Lorem ipsum dolor sit amet",
+            "Consectetur adipiscing elit"
+          ]
+        },
+        {
+          "nome": "Armadilha",
+          "leitura": "Urgente e de pouco valor",
+          "itens": [
+            "Sed do eiusmod tempor"
+          ]
+        },
+        {
+          "nome": "Agendar",
+          "leitura": "Valor alto, pode esperar",
+          "itens": [
+            "Ut labore et dolore magna",
+            "Quis nostrud exercitation"
+          ]
+        },
+        {
+          "nome": "Estacionar",
+          "leitura": "Nem valor nem urgência",
+          "itens": [
+            "Duis aute irure dolor"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "matriz",
+      "bloco": "Matriz",
+      "pergunta": "O que atacar primeiro?",
+      "manchete": "Lorem ipsum: 8 dos 24 itens caem em Fazer agora.",
+      "pontos": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "eixo_x": "Valor",
+      "eixo_y": "Urgência",
+      "nomes": [
+        "Fazer agora",
+        "Agendar",
+        "Armadilha",
+        "Estacionar"
+      ],
+      "alvo": 0
+    },
+    {
+      "tipo": "lista",
+      "rotulo": "Entregável da semana",
+      "titulo": "Lorem ipsum dolor sit amet.",
+      "itens": [
+        [
+          "Lorem ipsum 1",
+          "Dolor sit amet consectetur adipiscing elit sed do eiusmod."
+        ],
+        [
+          "Lorem ipsum 2",
+          "Dolor sit amet consectetur adipiscing elit sed do eiusmod."
+        ],
+        [
+          "Lorem ipsum 3",
+          "Dolor sit amet consectetur adipiscing elit sed do eiusmod."
+        ],
+        [
+          "Lorem ipsum 4",
+          "Dolor sit amet consectetur adipiscing elit sed do eiusmod."
+        ]
+      ]
+    },
+    {
+      "tipo": "fecho",
+      "titulo": "Lorem ipsum.",
+      "sub": "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+      "pe": "lorem ipsum · 06/10/2026",
+      "link": "bunkerconsultancy.com"
+    }
+  ]
+}

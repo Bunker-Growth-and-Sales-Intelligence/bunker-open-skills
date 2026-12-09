@@ -1,0 +1,15 @@
+{
+  "nome": "Bunker",
+  "entidade": "Bunker, Growth and Sales Intelligence",
+  "casa": "Growth & Sales Intelligence",
+  "site": "bunkerconsultancy.com",
+  "fecho_texto": "",
+  "convite": "",
+  "cores": {
+    "primaria": "#0a0a0a",
+    "alerta": "#b03a2e",
+    "segunda": "#555555"
+  },
+  "fonte": "Schibsted Grotesk",
+  "local": "Curitiba"
+}

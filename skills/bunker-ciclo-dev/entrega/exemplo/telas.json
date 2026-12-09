@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "titulo": "Painel de metas comerciais",
+    "fonte": "Cliente Exemplo · tela sintética, sem dado de cliente",
+    "classificacao": "Material de exemplo"
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "titulo": "Painel de metas comerciais",
+      "sub": "As telas do que foi entregue, como o vendedor vê. Exemplo fictício, com tela sintética.",
+      "pe": "Cliente Exemplo"
+    },
+    {
+      "tipo": "divisor",
+      "titulo": "O painel do vendedor",
+      "sub": "A meta do mês e o resultado do dia, na tela que o vendedor abre."
+    },
+    {
+      "tipo": "foco",
+      "titulo": "O painel abre com a meta de cada linha conferida",
+      "imagem": "../paisagem/exemplos/tela-exemplo.png",
+      "dpr": 1
+    },
+    {
+      "tipo": "foco",
+      "titulo": "A linha abaixo da meta aparece em vermelho",
+      "imagem": "../paisagem/exemplos/tela-exemplo.png",
+      "recorte": [60, 440, 1480, 290],
+      "dpr": 1
+    },
+    {
+      "tipo": "foco",
+      "titulo": "A mesma linha, antes e depois da entrega",
+      "lados": [
+        {"imagem": "../paisagem/exemplos/tela-exemplo.png", "recorte": [60, 440, 1480, 290], "rotulo": "Antes"},
+        {"imagem": "../paisagem/exemplos/tela-exemplo.png", "recorte": [60, 440, 1480, 290], "rotulo": "Depois"}
+      ],
+      "dpr": 1
+    },
+    {
+      "tipo": "fecho",
+      "titulo": "Obrigado.",
+      "pe": "Cliente Exemplo"
+    }
+  ]
+}
