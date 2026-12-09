@@ -1,7 +1,7 @@
 ---
 name: bunker-ciclo-dev
 description: O ciclo de desenvolvimento por portões com prova, do problema descrito ao pacote de entrega para o cliente, em qualquer pilha (Python, JavaScript, Salesforce, Zoho, Clojure, Swift, site) e também em configuração sem código. Você conta o problema e a skill conduz - abre pela issue, trabalha fora da produção, roda a suíte inteira antes de mexer, escreve o teste que falha pelo motivo certo, faz o mínimo para passar, ataca o próprio teste (desfazer e mutantes numa cópia), limpa o código que a mudança toca, roda tudo de novo, pede revisão independente e documenta. Um placar lê o diário de prova e só diz "pronto" com evidência em todos os portões. No fim sai o pacote de entrega - dois PDFs com o mesmo código RTE, o relatório técnico em A4 (instalação, rollback, operação e caderno de testes) e as telas em 16:9, com travas que barram prazo, preço, senha, nome proibido e texto com cara de IA. Use em "TDD", "implementa", "corrige esse bug", "refatora", "roda todos os testes", "está pronto para subir?", "ciclo de dev", "pacote de entrega", "relatório técnico", "deck com os prints", "caderno de testes" ou "plano de rollback".
-argument-hint: [issue-ou-alvo] [repositorio]
+argument-hint: "[issue-ou-alvo] [repositorio]"
 ---
 
 # O ciclo de desenvolvimento, do problema à entrega
